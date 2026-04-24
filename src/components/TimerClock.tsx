@@ -1,5 +1,6 @@
 import { useTimerStore } from '../store/timerStore';
 import { useSettingsStore } from '../store/settingsStore';
+import { useSound } from '../hooks/useSound';
 import { getDurationForPhase } from '../utils/phaseUtils';
 import { ProgressRing } from './ProgressRing';
 import { TimerDisplay } from './TimerDisplay';
@@ -9,11 +10,13 @@ export function TimerClock() {
   const { timeLeft, isRunning, isPaused, phase, phaseDuration, togglePause, start } =
     useTimerStore();
   const settings = useSettingsStore();
+  const { playFile } = useSound();
 
   function handleClick() {
     if (!isRunning) {
       const duration = getDurationForPhase(phase, settings);
       start(duration);
+      playFile('play.mp3');
     } else {
       togglePause();
     }

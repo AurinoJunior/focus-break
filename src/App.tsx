@@ -16,10 +16,24 @@ export default function App() {
 
   const focusDuration = useSettingsStore((s) => s.focusDuration);
   const setIdleDuration = useTimerStore((s) => s.setIdleDuration);
+  const timeLeft = useTimerStore((s) => s.timeLeft);
+  const phase = useTimerStore((s) => s.phase);
+  const isRunning = useTimerStore((s) => s.isRunning);
 
   useEffect(() => {
     setIdleDuration(focusDuration * 60);
   }, [focusDuration, setIdleDuration]);
+
+  useEffect(() => {
+    if (!isRunning) {
+      document.title = 'FocusBreak';
+      return;
+    }
+    const label = phase === 'FOCUS' ? 'Foco' : 'Pausa';
+    const mm = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const ss = String(timeLeft % 60).padStart(2, '0');
+    document.title = `${label}: ${mm}:${ss}`;
+  }, [timeLeft, phase, isRunning]);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
 

@@ -1,13 +1,15 @@
-export const AVAILABLE_SOUNDS = [
-  'bell.mp4',
-  'chime.mp4',
-  'gong.mp4',
-  'ding.mp4',
-  'beep.mp4',
-  'notification.mp4',
-  'alert.mp4',
-] as const;
+// Scanned at build time — add .mp3 files to src/assets/sounds/ and rebuild
+const modules = import.meta.glob('../assets/sounds/*.mp3', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
 
-export type SoundFile = (typeof AVAILABLE_SOUNDS)[number];
+// { 'alarm.mp3': '/assets/alarm-BcD123.mp3', ... }
+export const SOUND_MAP: Record<string, string> = Object.fromEntries(
+  Object.entries(modules).map(([path, url]) => [path.split('/').pop() ?? '', url])
+);
 
-export const DEFAULT_SOUND: SoundFile = 'bell.mp4';
+export const AVAILABLE_SOUNDS = Object.keys(SOUND_MAP).sort();
+
+export const DEFAULT_SOUND = AVAILABLE_SOUNDS[0] ?? '';

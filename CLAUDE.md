@@ -65,7 +65,7 @@ Tokens Tailwind disponíveis: `bg-bg`, `bg-surface`, `text-accent`, `border-acce
 - Settings alteradas mid-session só aplicam no próximo `advancePhase()` ou após `reset()`
 
 ## Som
-- Arquivos `.mp4` colocados em `public/sounds/` pelo usuário
+- Arquivos `.mp3` colocados em `public/sounds/` pelo usuário
 - Lista de nomes esperados em `src/utils/soundFiles.ts` — adicionar entradas lá ao criar novos sons
 - `useSound` preloada o áudio quando `selectedSound` muda no store
 

@@ -1,14 +1,17 @@
 import { useTimerStore } from '../store/timerStore';
 import { useSettingsStore } from '../store/settingsStore';
+import { useSound } from '../hooks/useSound';
 import { getDurationForPhase } from '../utils/phaseUtils';
 
 export function StopButton() {
   const { isRunning, reset } = useTimerStore();
   const settings = useSettingsStore();
+  const { playFile } = useSound();
 
   function handleReset() {
     const duration = getDurationForPhase('FOCUS', settings);
     reset(duration);
+    playFile('reset.mp3');
   }
 
   return (

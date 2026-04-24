@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# FocusBreak
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação Pomodoro SPA minimalista e moderna, construída com React + Vite + TypeScript + Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Timer configurável** — duração de foco, pausas curtas e longas, número de ciclos
+- **Breaks opcionais** — desative os intervalos e vá direto de foco em foco
+- **Clique no relógio** para iniciar, pausar e retomar
+- **5 temas** — Dark, Light, Neon, Amber, Green
+- **Sistema de som** — escolha o arquivo de áudio para notificação de fim de ciclo, com preview inline
+- **Title da aba** atualiza em tempo real (`Foco: 24:59` / `Pausa: 04:59`)
+- **100% responsivo** — drawer lateral no desktop, bottom sheet no mobile
+- **Persistência** — configurações salvas automaticamente no localStorage
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| | |
+|---|---|
+| Framework | React 18 + Vite |
+| Linguagem | TypeScript |
+| Estilo | Tailwind CSS v4 |
+| Estado | Zustand |
+| Fonte | Nunito (Google Fonts) |
 
-## Expanding the ESLint configuration
+## Estrutura
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  assets/sounds/   # Arquivos .mp3 de notificação
+  components/      # Componentes UI
+  hooks/           # useTimer, useSound, useTheme
+  store/           # timerStore, settingsStore (Zustand)
+  styles/          # globals.css + themes.css (CSS custom properties)
+  types/           # Interfaces TypeScript
+  utils/           # formatTime, phaseUtils, soundFiles
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Comandos
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install       # Instalar dependências
+npm run dev       # Dev server em http://localhost:5173
+npm run build     # Build de produção
+npm run lint      # Lint
+npx tsc --noEmit  # Typecheck
 ```
+
+## Adicionando sons
+
+Coloque arquivos `.mp3` em `src/assets/sounds/` e rode `npm run build`. Eles aparecem automaticamente no seletor de áudio nas configurações.
+
+## Temas
+
+| Tema | Background | Accent |
+|---|---|---|
+| Dark | `#0f0f0f` | `#6C63FF` |
+| Light | `#f5f5f5` | `#FF6B6B` |
+| Neon | `#0d001a` | `#B026FF` |
+| Amber | `#1a0f00` | `#FF8C00` |
+| Green | `#011a0e` | `#00e676` |
