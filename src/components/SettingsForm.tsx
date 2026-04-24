@@ -1,4 +1,5 @@
 import { useSettingsStore } from '../store/settingsStore';
+import { useHoldRepeat } from '../hooks/useHoldRepeat';
 
 interface NumberFieldProps {
   label: string;
@@ -9,6 +10,9 @@ interface NumberFieldProps {
 }
 
 function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
+  const decHandlers = useHoldRepeat(() => onChange(Math.max(min, value - 1)));
+  const incHandlers = useHoldRepeat(() => onChange(Math.min(max, value + 1)));
+
   return (
     <div className="flex items-center justify-between gap-3">
       <span
@@ -19,8 +23,8 @@ function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
       </span>
       <div className="flex items-center gap-2">
         <button
-          onClick={() => onChange(Math.max(min, value - 1))}
-          className="flex items-center justify-center rounded-lg font-black transition-opacity hover:opacity-60 active:scale-95"
+          {...decHandlers}
+          className="flex items-center justify-center rounded-lg font-black transition-opacity hover:opacity-60 active:scale-95 select-none"
           style={{
             width: '30px',
             height: '30px',
@@ -30,6 +34,7 @@ function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
             cursor: 'pointer',
             outline: 'none',
             fontSize: '1rem',
+            userSelect: 'none',
           }}
         >
           −
@@ -49,8 +54,8 @@ function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
           {value}
         </div>
         <button
-          onClick={() => onChange(Math.min(max, value + 1))}
-          className="flex items-center justify-center rounded-lg font-black transition-opacity hover:opacity-60 active:scale-95"
+          {...incHandlers}
+          className="flex items-center justify-center rounded-lg font-black transition-opacity hover:opacity-60 active:scale-95 select-none"
           style={{
             width: '30px',
             height: '30px',
@@ -60,6 +65,7 @@ function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
             cursor: 'pointer',
             outline: 'none',
             fontSize: '1rem',
+            userSelect: 'none',
           }}
         >
           +

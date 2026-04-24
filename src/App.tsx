@@ -32,7 +32,7 @@ export default function App() {
     const label = phase === 'FOCUS' ? 'Foco' : 'Pausa';
     const mm = String(Math.floor(timeLeft / 60)).padStart(2, '0');
     const ss = String(timeLeft % 60).padStart(2, '0');
-    document.title = `${label}: ${mm}:${ss}`;
+    document.title = `${label} - ${mm}:${ss}`;
   }, [timeLeft, phase, isRunning]);
 
   const [drawerOpen, setDrawerOpen] = useState(false);

@@ -64,7 +64,7 @@ export const useTimerStore = create<TimerStore>()((set) => {
       phase: nextPhase,
       timeLeft: duration,
       phaseDuration: duration,
-      isRunning: true,
+      isRunning: false,
       isPaused: false,
       cycleCount: state.phase === 'FOCUS' ? state.cycleCount + 1 : state.cycleCount,
     })),
