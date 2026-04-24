@@ -1,0 +1,49 @@
+html.theme-dark {
+  --color-bg: #0f0f0f;
+  --color-accent: #6c63ff;
+  --color-surface: #1a1a2e;
+  --color-text: #e0e0e0;
+  --color-text-muted: #666680;
+  --color-ring-track: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+html.theme-light {
+  --color-bg: #f5f5f5;
+  --color-accent: #ff6b6b;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #888888;
+  --color-ring-track: rgba(0, 0, 0, 0.07);
+  --color-border: rgba(0, 0, 0, 0.08);
+}
+
+html.theme-neon {
+  --color-bg: #0d001a;
+  --color-accent: #b026ff;
+  --color-surface: #1a003d;
+  --color-text: #f0d0ff;
+  --color-text-muted: #8855aa;
+  --color-ring-track: rgba(176, 38, 255, 0.12);
+  --color-border: rgba(176, 38, 255, 0.15);
+}
+
+html.theme-amber {
+  --color-bg: #1a0f00;
+  --color-accent: #ff8c00;
+  --color-surface: #2a1a00;
+  --color-text: #ffe0b0;
+  --color-text-muted: #996633;
+  --color-ring-track: rgba(255, 140, 0, 0.1);
+  --color-border: rgba(255, 140, 0, 0.12);
+}
+
+html.theme-green {
+  --color-bg: #011a0e;
+  --color-accent: #00e676;
+  --color-surface: #022d17;
+  --color-text: #ccf5e0;
+  --color-text-muted: #2e7d52;
+  --color-ring-track: rgba(0, 230, 118, 0.1);
+  --color-border: rgba(0, 230, 118, 0.12);
+}
