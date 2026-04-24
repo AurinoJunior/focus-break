@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Phase } from '../types';
+import { useSettingsStore } from './settingsStore';
 
 interface TimerStore {
   timeLeft: number;
@@ -14,15 +15,18 @@ interface TimerStore {
   togglePause: () => void;
   reset: (duration: number) => void;
   advancePhase: (nextPhase: Phase, duration: number) => void;
+  setIdleDuration: (duration: number) => void;
 }
 
-export const useTimerStore = create<TimerStore>()((set) => ({
-  timeLeft: 25 * 60,
+export const useTimerStore = create<TimerStore>()((set) => {
+  const initialDuration = useSettingsStore.getState().focusDuration * 60;
+  return {
+  timeLeft: initialDuration,
   isRunning: false,
   isPaused: false,
   phase: 'FOCUS',
   cycleCount: 0,
-  phaseDuration: 25 * 60,
+  phaseDuration: initialDuration,
 
   start: (duration) =>
     set({
@@ -64,4 +68,11 @@ export const useTimerStore = create<TimerStore>()((set) => ({
       isPaused: false,
       cycleCount: state.phase === 'FOCUS' ? state.cycleCount + 1 : state.cycleCount,
     })),
-}));
+
+  setIdleDuration: (duration) =>
+    set((state) => {
+      if (state.isRunning) return state;
+      return { timeLeft: duration, phaseDuration: duration };
+    }),
+  };
+});

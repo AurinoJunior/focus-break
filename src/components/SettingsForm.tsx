@@ -69,12 +69,62 @@ function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
   );
 }
 
+function ToggleRow({
+  label,
+  enabled,
+  onToggle,
+}: {
+  label: string;
+  enabled: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span
+        className="font-semibold flex-1"
+        style={{ fontSize: '0.85rem', color: 'var(--color-text)' }}
+      >
+        {label}
+      </span>
+      <button
+        onClick={onToggle}
+        role="switch"
+        aria-checked={enabled}
+        className="relative rounded-full flex-shrink-0"
+        style={{
+          width: '38px',
+          height: '22px',
+          background: enabled ? 'var(--color-accent)' : 'var(--color-ring-track)',
+          border: '1px solid var(--color-border)',
+          cursor: 'pointer',
+          outline: 'none',
+          transition: 'background 0.2s ease',
+        }}
+      >
+        <span
+          className="absolute rounded-full"
+          style={{
+            width: '16px',
+            height: '16px',
+            top: '2px',
+            left: enabled ? '18px' : '2px',
+            background: '#fff',
+            transition: 'left 0.2s ease',
+            boxShadow: '0 1px 4px rgba(0,0,0,0.3)',
+          }}
+        />
+      </button>
+    </div>
+  );
+}
+
 export function SettingsForm() {
   const {
     focusDuration,
     shortBreakDuration,
     longBreakDuration,
     cyclesBeforeLong,
+    breaksEnabled,
     updateSettings,
   } = useSettingsStore();
 
@@ -88,26 +138,35 @@ export function SettingsForm() {
         onChange={(v) => updateSettings({ focusDuration: v })}
       />
       <NumberField
-        label="Short Break"
-        value={shortBreakDuration}
-        min={1}
-        max={30}
-        onChange={(v) => updateSettings({ shortBreakDuration: v })}
-      />
-      <NumberField
-        label="Long Break"
-        value={longBreakDuration}
-        min={1}
-        max={60}
-        onChange={(v) => updateSettings({ longBreakDuration: v })}
-      />
-      <NumberField
         label="Cycles"
         value={cyclesBeforeLong}
         min={1}
         max={8}
         onChange={(v) => updateSettings({ cyclesBeforeLong: v })}
       />
+      <ToggleRow
+        label="Breaks"
+        enabled={breaksEnabled}
+        onToggle={() => updateSettings({ breaksEnabled: !breaksEnabled })}
+      />
+      {breaksEnabled && (
+        <>
+          <NumberField
+            label="Short Break"
+            value={shortBreakDuration}
+            min={1}
+            max={30}
+            onChange={(v) => updateSettings({ shortBreakDuration: v })}
+          />
+          <NumberField
+            label="Long Break"
+            value={longBreakDuration}
+            min={1}
+            max={60}
+            onChange={(v) => updateSettings({ longBreakDuration: v })}
+          />
+        </>
+      )}
     </div>
   );
 }

@@ -16,6 +16,7 @@ export interface Settings {
   shortBreakDuration: number;
   longBreakDuration: number;
   cyclesBeforeLong: number;
+  breaksEnabled: boolean;
   theme: Theme;
   selectedSound: string;
   soundEnabled: boolean;

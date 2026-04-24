@@ -45,7 +45,7 @@ export function useTimer() {
 
       play();
 
-      const nextPhase = getNextPhase(phase, cycleCount, settings.cyclesBeforeLong);
+      const nextPhase = getNextPhase(phase, cycleCount, settings.cyclesBeforeLong, settings.breaksEnabled);
       const duration = getDurationForPhase(nextPhase, settings);
 
       // Small delay so the "00:00" state is visible briefly

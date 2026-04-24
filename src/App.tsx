@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTimer } from './hooks/useTimer';
 import { useTheme } from './hooks/useTheme';
+import { useSettingsStore } from './store/settingsStore';
+import { useTimerStore } from './store/timerStore';
 import { Layout } from './components/Layout';
 import { TimerClock } from './components/TimerClock';
 import { PhaseIndicator } from './components/PhaseIndicator';
@@ -11,6 +13,13 @@ import { SettingsDrawer } from './components/SettingsDrawer';
 export default function App() {
   useTimer();
   useTheme();
+
+  const focusDuration = useSettingsStore((s) => s.focusDuration);
+  const setIdleDuration = useTimerStore((s) => s.setIdleDuration);
+
+  useEffect(() => {
+    setIdleDuration(focusDuration * 60);
+  }, [focusDuration, setIdleDuration]);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
 

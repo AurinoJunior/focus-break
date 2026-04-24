@@ -14,9 +14,11 @@ export function getDurationForPhase(phase: Phase, settings: Settings): number {
 export function getNextPhase(
   currentPhase: Phase,
   cycleCount: number,
-  cyclesBeforeLong: number
+  cyclesBeforeLong: number,
+  breaksEnabled: boolean
 ): Phase {
   if (currentPhase === 'FOCUS') {
+    if (!breaksEnabled) return 'FOCUS';
     const newCycleCount = cycleCount + 1;
     if (newCycleCount % cyclesBeforeLong === 0) {
       return 'LONG_BREAK';
